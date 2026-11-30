@@ -1,0 +1,63 @@
+const REG = {
+  halcyon: {
+    n: "Halcyon Drift",
+    c: "#e0ad45",
+    star: "#fff3cf",
+    x: 548,
+    y: 280,
+    st: "Stable",
+    desc: "The bright heart of the galaxy, where the oldest forests grow and the busiest lanes meet.",
+  },
+  ember: {
+    n: "Ember Reach",
+    c: "#e2502e",
+    star: "#ffb27a",
+    x: 262,
+    y: 168,
+    st: "Hostile",
+    desc: "A ring of volcanic worlds where the Wirebound grow their forge-halls and strip every passing ship.",
+  },
+  nimbra: {
+    n: "Nimbra Verge",
+    c: "#53a8e6",
+    star: "#dff1ff",
+    x: 790,
+    y: 150,
+    st: "Neutral",
+    desc: "A frozen frontier whose waystation at Halvik shelters travellers of every kind.",
+  },
+  thalassa: {
+    n: "Thalassa Shoals",
+    c: "#22b886",
+    star: "#c9fff0",
+    x: 240,
+    y: 462,
+    st: "Dangerous",
+    desc: "An ocean nebula of drowned worlds and flooded precursor ruins.",
+  },
+  rim: {
+    n: "The Hollow Rim",
+    c: "#8a62e0",
+    star: "#b9a7e8",
+    x: 872,
+    y: 492,
+    st: "Lethal",
+    desc: "The dimming edge of known space. Its stars are going out, and something there wants them to.",
+  },
+};
+const PL = {
+  caelis: { n: "Caelis", reg: "halcyon", t: "Forest moon of ancient groves" },
+  vhorr: { n: "Vhorr", reg: "ember", t: "Biomechanical forge-world" },
+  halvik: { n: "Halvik", reg: "nimbra", t: "Frozen moon and waystation" },
+  drownlight: {
+    n: "Drownlight",
+    reg: "thalassa",
+    t: "Flooded world of precursor ruins",
+  },
+  lastlight: {
+    n: "Last Light",
+    reg: "rim",
+    t: "Dying star with a drifting nebula",
+  },
+  hollowmere: { n: "Hollowmere", reg: "rim", t: "Dead system of frozen moons" },
+};

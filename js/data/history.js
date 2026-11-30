@@ -1,0 +1,107 @@
+const ERAS = {
+  origins: "Age of Origins",
+  murmurs: "Age of Murmurs",
+  fire: "Age of Fire",
+  compact: "Age of the Compact",
+  shadow: "Age of Shadow",
+};
+const HIST = [
+  {
+    e: "origins",
+    w: "−38,000",
+    t: "The Vael Seeding",
+    x: "Long before any living species, a precursor people called the Vael raised great cities across the galaxy and then vanished. Their flooded ruins still stand on Drownlight, where the Ruinstalkers now nest. Many believe every species in this codex grew from the Vael's gardens.",
+    sp: ["ruinstalker"],
+  },
+  {
+    e: "murmurs",
+    w: "0",
+    t: "The First Grove",
+    x: "Travellers chart the forests of Caelis and find Mosshorns already walking them, beneath trees older than any record. The charting of the first grove begins the Galactic Cycle calendar.",
+    sp: ["aldren"],
+  },
+  {
+    e: "fire",
+    w: "1,212",
+    t: "The Forges Wake",
+    x: "Deep beneath Vhorr, the Wirebound begin to grow their forge-halls, pulling metal and bone from the planet's crust. Within a century, no ship can land on Vhorr without being taken apart.",
+    sp: ["ossuran"],
+  },
+  {
+    e: "fire",
+    w: "2,470",
+    t: "The Grove Burnings",
+    x: "Wirebound salvage fleets reach Caelis and begin stripping the forests for fuel. The Mosshorns, slow and peaceful for two thousand cycles, turn on them and drive them back. The war has flared every few centuries since.",
+    sp: ["ossuran", "aldren"],
+  },
+  {
+    e: "compact",
+    w: "3,050",
+    t: "The Founding of Halvik",
+    x: "On a frozen moon at the edge of the Verge, the Waykeepers open their halls to anyone who needs shelter, under a single rule: no violence inside the waystation. Within a few cycles, Halvik becomes the one place where every species can meet.",
+    sp: ["pellan", "aldren", "ossuran"],
+  },
+  {
+    e: "shadow",
+    w: "3,900",
+    t: "The Dimming",
+    x: "Stars on the Hollow Rim begin to go out one by one. Veilbloom shoals gather around the dying stars to feed on their last light, and on the frozen moons of Hollowmere the Crimsonarchs declare the Dimming holy.",
+    sp: ["lumenne", "vhool"],
+  },
+  {
+    e: "shadow",
+    w: "3,920",
+    t: "The Black Accord",
+    x: "The Crimsonarch cults strike a bargain with the Wirebound: war-engines in exchange for captives. It is the first alliance between two hostile species, and the most dangerous.",
+    sp: ["vhool", "ossuran"],
+  },
+  {
+    e: "shadow",
+    w: "4,010",
+    t: "The Last Light Hunts",
+    x: "Crimsonarch cults begin hunting Veilbloom shoals to speed the Dimming. The Waykeepers respond with the Lantern Watch, escorting shoals through the Frost Drift to safety.",
+    sp: ["vhool", "lumenne", "pellan"],
+  },
+  {
+    e: "shadow",
+    w: "4,300",
+    t: "The Drowned Salvage War",
+    x: "Wirebound crews descend on Drownlight to strip the Vael ruins for parts. The Ruinstalkers rise out of the flooded halls, and the salvage fleets begin to vanish one after another.",
+    sp: ["ossuran", "ruinstalker"],
+  },
+  {
+    e: "shadow",
+    w: "4,409",
+    t: "The Halvik Raids",
+    x: "For the first time, Crimsonarch raiders strike Halvik itself. The Waykeepers have never broken their one rule, but many now ask how long they can keep it.",
+    sp: ["vhool", "pellan"],
+  },
+  {
+    e: "shadow",
+    w: "4,417",
+    t: "The present cycle",
+    x: "Four wars burn across known space. The Rim keeps darkening, the forges of Vhorr never sleep, and the lamps of Halvik are the last friendly light before the dark. Read every codex entry before making planetfall.",
+    sp: [],
+    sub: "Now",
+  },
+];
+const BLOCS = [
+  {
+    n: "The Halvik Compact",
+    c: "#f2c14e",
+    x: "The Waykeepers, the Mosshorns and the Veilblooms: gentle species bound together by shelter, trade and the Lantern Watch.",
+    sp: ["pellan", "aldren", "lumenne"],
+  },
+  {
+    n: "The Black Accord",
+    c: "#8a62e0",
+    x: "The Crimsonarch cults and the Wirebound forges, joined by a trade in war-engines and captives. The most dangerous alliance in the galaxy.",
+    sp: ["vhool", "ossuran"],
+  },
+  {
+    n: "Unaligned",
+    c: "#53a8e6",
+    x: "The Ruinstalkers of Drownlight answer to nothing and no one, and attack Wirebound and Crimsonarch alike.",
+    sp: ["ruinstalker"],
+  },
+];

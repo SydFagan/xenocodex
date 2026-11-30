@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Xenocodex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="sky" id="skyA"></div>
+    <div class="sky" id="skyB"></div>
+    <div class="stars" id="stars"></div>
+    <header class="top">
+      <a class="brand" href="#map"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="5" fill="#f4e4b8" />
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="14"
+            ry="6"
+            fill="none"
+            stroke="#55e0ad"
+            stroke-width="1.6"
+            transform="rotate(-25 16 16)"
+          />
+          <circle cx="27" cy="11" r="2.4" fill="#ff5a4e" /></svg
+        ><span>Xenocodex</span></a
+      >
+      <nav class="main" aria-label="Sections">
+        <a href="#map" data-v="map">Galaxy map</a
+        ><a href="#codex" data-v="codex">Codex</a
+        ><a href="#history" data-v="history">History</a
+        ><a href="#relations" data-v="relations">Relations</a>
+      </nav>
+    </header>
+    <main>
+      <section id="v-map" hidden>
+        <div class="band">
+          <h1>Chart the living galaxy</h1>
+          <p class="lede">
+            Drag to move, scroll or pinch to zoom, double-click a region to zoom
+            to it. Hover a system for a quick card and click it for more.
+          </p>
+          <div class="mctl">
+            <label class="f"
+              >Overlay<select id="mOv">
+                <option value="temper">Hostile or docile</option>
+                <option value="danger">Danger level</option>
+                <option value="region">Region</option>
+                <option value="trade">Trade traffic</option>
+              </select></label
+            >
+            <label class="f">Region<select id="mReg"></select></label>
+            <label class="f"
+              >Temperament<select id="mTemp">
+                <option value="all">Any</option>
+                <option value="h">Hostile homeworlds</option>
+                <option value="d">Docile homeworlds</option>
+              </select></label
+            >
+            <div class="tg" role="group" aria-label="Layers">
+              <label
+                ><input
+                  type="checkbox"
+                  data-ly="lanes"
+                  checked
+                />Hyperlanes</label
+              ><label
+                ><input type="checkbox" data-ly="flows" checked />Trade
+                flows</label
+              ><label><input type="checkbox" data-ly="war" checked />Wars</label
+              ><label><input type="checkbox" data-ly="ally" />Alliances</label
+              ><label
+                ><input type="checkbox" data-ly="pt" checked />Portraits</label
+              >
+            </div>
+          </div>
+          <div class="mctl">
+            <label class="f">From<select id="rFrom"></select></label>
+            <label class="f">To<select id="rTo"></select></label>
+            <button class="btn ghost" id="rClear">Clear</button>
+            <span id="rOut" class="rout" aria-live="polite"></span>
+          </div>
+          <div class="tabs" role="tablist" style="margin: 20px 0 16px">
+            <button role="tab" data-mtab="map" aria-selected="true">Map</button
+            ><button role="tab" data-mtab="table" aria-selected="false">
+              Table
+            </button>
+          </div>
+          <div id="mapPane" class="mapgrid" style="margin-top: 0">
+            <div>
+              <div class="mapbox" id="mapbox">
+                <svg
+                  id="gsvg"
+                  viewBox="0 0 1600 1000"
+                  role="img"
+                  aria-label="Galaxy star chart. The Table tab lists the same systems."
+                ></svg>
+                <div class="zoombtns">
+                  <button id="zIn" aria-label="Zoom in">+</button
+                  ><button id="zOut" aria-label="Zoom out">−</button
+                  ><button id="zHome" aria-label="Show the whole galaxy">
+                    <svg
+                      viewBox="0 0 20 20"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 10 10 3l7 7M5 8.5V17h10V8.5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div id="hov" class="hov" hidden></div>
+              </div>
+              <div class="mleg" id="mleg"></div>
+            </div>
+            <aside class="panel" id="mpanel" aria-live="polite"></aside>
+          </div>
+          <div id="tablePane" hidden></div>
+        </div>
+        <div class="band" style="padding-top: 0">
+          <div class="figs" id="figs"></div>
+          <div class="two" id="watch"></div>
+        </div>
+      </section>
+      <section id="v-codex" hidden>
+        <div class="band">
+          <h1>The Codex</h1>
+          <p class="lede">
+            Every catalogued species, with its appearance, temperament, diet,
+            dwellings and life cycle. Hostile species are marked with a coral
+            diamond, docile ones with a seafoam dot.
+          </p>
+          <div class="ctrl">
+            <input
+              type="search"
+              id="q"
+              placeholder="Search by name, trait or world"
+              aria-label="Search creatures"
+            /><select id="sort" aria-label="Sort">
+              <option value="name">Sort: name</option>
+              <option value="th">Sort: threat level</option>
+              <option value="reg">Sort: region</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <div class="grp" id="fReg"></div>
+            <div class="grp" id="fDisp"></div>
+            <div class="grp" id="fView"></div>
+          </div>
+          <p class="count" id="count"></p>
+          <div id="codexOut"></div>
+        </div>
+      </section>
+      <section id="v-detail" hidden>
+        <div class="band" id="detail"></div>
+      </section>
+      <section id="v-history" hidden>
+        <div class="band" id="history"></div>
+      </section>
+      <section id="v-relations" hidden>
+        <div class="band" id="relations"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="band">
+        <span>Xenocodex survey archive, Galactic Cycle 4417.</span
+        ><span>All species, worlds and histories are fictional.</span>
+      </div>
+    </footer>
+
+    <script src="js/core/utils.js"></script>
+    <script src="js/data/regions.js"></script>
+    <script src="js/data/species.js"></script>
+    <script src="js/data/relations.js"></script>
+    <script src="js/data/history.js"></script>
+    <script src="js/core/components.js"></script>
+    <script src="js/map/galaxy.js"></script>
+    <script src="js/map/map.js"></script>
+    <script src="js/pages/codex.js"></script>
+    <script src="js/pages/detail.js"></script>
+    <script src="js/pages/history.js"></script>
+    <script src="js/pages/relations.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
